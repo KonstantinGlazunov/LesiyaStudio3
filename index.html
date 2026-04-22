@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesia Afanasjewa · Permanent Make-up & Beauty · Braunfels</title>
+  <meta name="description" content="Natürliche Schönheit. Präzise Technik. Permanent Make-up, Wimpernverlängerung & mehr in Braunfels & Wetzlar. 9+ Jahre Erfahrung." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory:   #FAF6F1;
+      --cream:   #F2EBE0;
+      --gold:    #B8924A;
+      --gold-lt: #D4AA6E;
+      --rose:    #C4796E;
+      --rose-lt: #E0A99E;
+      --dark:    #1E1512;
+      --mid:     #5A4840;
+      --soft:    #9A8880;
+      --border:  rgba(184,146,74,.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ivory);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(250,246,241,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: padding .4s;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 400; letter-spacing: .08em;
+      color: var(--dark); text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--mid); text-decoration: none;
+      position: relative; padding-bottom: 2px;
+      transition: color .25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+      background: var(--gold); transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.45);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--mid);
+      font-family: 'Jost', sans-serif;
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: .56rem .65rem;
+      cursor: pointer;
+      transition: background .25s, color .25s;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #fff;
+    }
+    .nav-cta {
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      padding: .6rem 1.6rem; border: 1px solid var(--gold);
+      color: var(--gold); text-decoration: none;
+      transition: background .3s, color .3s;
+    }
+    .nav-cta:hover { background: var(--gold); color: #fff; }
+
+    /* ───── HERO ───── */
+    #hero {
+      height: 100vh; min-height: 680px;
+      position: relative; display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('hero-bg.jpg') center/cover no-repeat;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(20,12,8,.15) 0%,
+        rgba(20,12,8,.55) 60%,
+        rgba(20,12,8,.82) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 4rem 7rem;
+      max-width: 820px;
+      animation: fadeUp .9s .2s both;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold-lt); margin-bottom: 1.4rem;
+      border-left: 2px solid var(--gold); padding-left: .8rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300; line-height: 1.07;
+      color: #fff; margin-bottom: 1.6rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-lt); }
+    .hero-sub {
+      font-size: .9rem; font-weight: 300; line-height: 1.9;
+      color: rgba(255,255,255,.75); max-width: 520px;
+      margin-bottom: 2.6rem;
+    }
+    .hero-btns { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .btn-primary {
+      padding: .85rem 2.4rem;
+      background: var(--gold); color: #fff;
+      text-decoration: none; font-size: .78rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      transition: background .3s, transform .2s;
+    }
+    .btn-primary:hover { background: #9a7538; transform: translateY(-2px); }
+    .btn-outline {
+      padding: .85rem 2.4rem;
+      border: 1px solid rgba(255,255,255,.5); color: #fff;
+      text-decoration: none; font-size: .78rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      transition: border-color .3s, background .3s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+
+    /* ───── STRIP ───── */
+    .strip {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; background: var(--dark);
+      padding: 1.1rem 4rem;
+      overflow: hidden;
+    }
+    .strip-item {
+      flex: 1; text-align: center;
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      padding: 0 1rem;
+    }
+    .strip-item strong { color: var(--gold-lt); font-weight: 500; display: block; font-size: 1rem; margin-bottom: .2rem; letter-spacing: .04em; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
+    .strip-sep { width: 1px; height: 2.5rem; background: rgba(255,255,255,.15); flex-shrink: 0; }
+
+    /* ───── SECTION COMMONS ───── */
+    section { padding: 7rem 4rem; }
+    .section-label {
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 2.5rem; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 300; line-height: 1.15;
+      color: var(--dark);
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+    .section-body {
+      font-size: .92rem; font-weight: 300; line-height: 1.9;
+      color: var(--mid); max-width: 520px;
+    }
+
+    /* ───── ABOUT ───── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      padding: 7rem 4rem;
+      background: var(--cream);
+    }
+    .about-images {
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto;
+      gap: .8rem;
+      position: relative;
+    }
+    .about-img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      object-position: top;
+    }
+    .about-img:first-child {
+      grid-column: 1; grid-row: 1 / 3;
+      aspect-ratio: 2/3;
+    }
+    .about-img:nth-child(2) { aspect-ratio: 4/3; }
+    .about-img:nth-child(3) { aspect-ratio: 4/3; }
+    .about-badge {
+      position: absolute; bottom: 1.5rem; left: -2rem;
+      background: var(--dark); color: #fff;
+      padding: 1.2rem 1.8rem;
+      text-align: center;
+    }
+    .about-badge strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 300; color: var(--gold-lt);
+      line-height: 1;
+    }
+    .about-badge span {
+      font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+    }
+    .about-text { display: flex; flex-direction: column; gap: 1.8rem; }
+    .about-text .section-body { max-width: 100%; }
+    .trust-row { display: flex; gap: 2rem; margin-top: .5rem; flex-wrap: wrap; }
+    .trust-item { display: flex; flex-direction: column; gap: .3rem; }
+    .trust-item strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--gold); font-weight: 400;
+    }
+    .trust-item span {
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    /* ───── SERVICES ───── */
+    #services {
+      background: var(--ivory);
+    }
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+    .services-header .section-title { max-width: 460px; }
+    .services-note {
+      font-size: .82rem; font-weight: 300; color: var(--soft);
+      max-width: 260px; text-align: right; line-height: 1.7;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--cream);
+      padding: 2.5rem 2rem;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(30,21,18,.1); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card.featured {
+      background: var(--dark); color: #fff;
+    }
+    .service-card.featured::before { background: var(--gold-lt); transform: scaleX(1); }
+    .service-img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      margin-bottom: 1.8rem;
+    }
+    .service-icon {
+      font-size: 1.4rem; margin-bottom: 1rem; opacity: .7;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 400; margin-bottom: .6rem;
+    }
+    .service-card.featured .service-name { color: #fff; }
+    .service-desc {
+      font-size: .82rem; font-weight: 300; line-height: 1.85;
+      color: var(--mid); flex: 1; margin-bottom: 1.8rem;
+    }
+    .service-card.featured .service-desc { color: rgba(255,255,255,.6); }
+    .service-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 1.2rem;
+    }
+    .service-card.featured .service-footer { border-color: rgba(255,255,255,.12); }
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--gold);
+    }
+    .service-card.featured .service-price { color: var(--gold-lt); }
+    .service-link {
+      font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+      display: flex; align-items: center; gap: .4rem;
+      transition: gap .25s;
+    }
+    .service-link:hover { gap: .7rem; }
+    .service-card.featured .service-link { color: var(--gold-lt); }
+
+    /* ───── PORTFOLIO ───── */
+    #portfolio { background: var(--dark); color: #fff; }
+    #portfolio .section-label { color: var(--gold-lt); }
+    #portfolio .section-label::before { background: var(--gold-lt); }
+    #portfolio .section-title { color: #fff; }
+    .portfolio-grid {
+      margin-top: 3.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .8rem;
+    }
+    .portfolio-item {
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .portfolio-item:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .portfolio-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s;
+      display: block;
+      min-height: 180px;
+    }
+    .portfolio-item:hover img { transform: scale(1.05); }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: rgba(20,12,8,.55);
+      display: flex; align-items: flex-end;
+      padding: 1.2rem;
+      opacity: 0; transition: opacity .3s;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-label {
+      font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--gold-lt);
+    }
+
+    /* ───── WHY US ───── */
+    #why {
+      background: var(--cream);
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: center;
+    }
+    .why-img-wrap { position: relative; }
+    .why-img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      object-position: top;
+    }
+    .why-float {
+      position: absolute; bottom: -2rem; right: -2rem;
+      background: var(--gold); color: #fff;
+      padding: 2rem 2.2rem;
+      max-width: 200px;
+    }
+    .why-float p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-style: italic; line-height: 1.5;
+    }
+    .why-float cite {
+      display: block; margin-top: .8rem;
+      font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+      opacity: .8; font-style: normal;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 2.2rem; }
+    .why-item { display: flex; gap: 1.6rem; align-items: flex-start; }
+    .why-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem; font-weight: 300; color: var(--gold);
+      opacity: .35; line-height: 1; flex-shrink: 0;
+      width: 2.5rem; text-align: right;
+    }
+    .why-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; margin-bottom: .5rem;
+    }
+    .why-item p {
+      font-size: .84rem; font-weight: 300; line-height: 1.85;
+      color: var(--mid);
+    }
+
+    /* ───── TESTIMONIALS ───── */
+    #testimonials { background: var(--ivory); }
+    .testimonials-grid {
+      margin-top: 3.5rem;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .testi-card {
+      padding: 2.2rem; background: var(--cream);
+      border-left: 2px solid var(--gold);
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .testi-stars { color: var(--gold); font-size: .8rem; letter-spacing: .1em; }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic;
+      line-height: 1.75; color: var(--dark); flex: 1;
+    }
+    .testi-author {
+      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    /* ───── PROCESS ───── */
+    #process { background: var(--dark); color: #fff; }
+    #process .section-label { color: var(--gold-lt); }
+    #process .section-label::before { background: var(--gold-lt); }
+    #process .section-title { color: #fff; }
+    .process-steps {
+      margin-top: 3.5rem;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .process-step {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .process-step:last-child { border-right: none; }
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 300; color: var(--gold);
+      opacity: .25; line-height: 1; margin-bottom: 1.2rem;
+    }
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: #fff; margin-bottom: .7rem;
+    }
+    .step-desc {
+      font-size: .82rem; font-weight: 300; line-height: 1.85;
+      color: rgba(255,255,255,.5);
+    }
+
+    /* ───── CONTACT ───── */
+    #contact {
+      background: var(--cream);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 2.2rem; }
+    .contact-item h4 {
+      font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .5rem;
+    }
+    .contact-item p {
+      font-size: .9rem; font-weight: 300; line-height: 1.8; color: var(--mid);
+    }
+    .contact-item a { color: var(--dark); }
+    .contact-social { display: flex; gap: 1rem; margin-top: .5rem; }
+    .social-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+      padding: .6rem 1.2rem; border: 1px solid var(--border);
+      transition: background .3s, color .3s;
+    }
+    .social-link:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: .5rem; }
+    .form-group label {
+      font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--soft);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--ivory); border: 1px solid var(--border);
+      padding: .85rem 1rem; font-family: 'Jost', sans-serif;
+      font-size: .88rem; font-weight: 300; color: var(--dark);
+      outline: none; transition: border-color .25s;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-submit {
+      padding: 1rem 2.4rem; background: var(--gold); color: #fff;
+      border: none; font-family: 'Jost', sans-serif;
+      font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+      cursor: pointer; align-self: flex-start;
+      transition: background .3s;
+    }
+    .form-submit:hover { background: #9a7538; }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,.5);
+      padding: 2.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .72rem; letter-spacing: .1em;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: rgba(255,255,255,.8);
+      text-decoration: none; letter-spacing: .08em;
+    }
+    .footer-logo span { color: var(--gold-lt); font-style: italic; }
+
+    /* ───── ANIMATIONS ───── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s, transform .7s;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ───── MOBILE ───── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-tools { gap: .5rem; }
+      .lang-btn { padding: .5rem .6rem; }
+      .nav-cta { padding: .55rem 1rem; }
+      section { padding: 5rem 1.5rem; }
+      #about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      .about-badge { left: 0; bottom: -1rem; }
+      .about-images { grid-template-columns: 1fr 1fr; }
+      .about-img:first-child { grid-row: 1; aspect-ratio: 4/3; }
+      #services { padding: 5rem 1.5rem; }
+      .services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .services-note { text-align: left; max-width: 100%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-item:first-child { grid-column: 1 / 3; grid-row: auto; }
+      #why { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      .why-float { position: relative; bottom: auto; right: auto; max-width: 100%; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-step:nth-child(2) { border-right: none; }
+      #contact { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      .hero-content { padding: 0 1.5rem 5rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+      .strip { flex-wrap: wrap; gap: 1.5rem; padding: 1.5rem; }
+      .strip-sep { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-logo" href="#">Lesia <span>Afanasjewa</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Über mich</a></li>
+    <li><a href="#services">Leistungen</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Ablauf</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <div class="nav-tools">
+    <div class="lang-switch" role="group" aria-label="Sprache">
+      <button class="lang-btn active" type="button" data-lang="de">DE</button>
+      <button class="lang-btn" type="button" data-lang="ru">RU</button>
+    </div>
+    <a class="nav-cta" href="#contact">Termin buchen</a>
+  </div>
+</nav>
+
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Braunfels · Wetzlar · Region Lahn-Dill</span>
+    <h1 class="hero-title">
+      Natürlich schön –<br />
+      <em>jeden Morgen,</em><br />
+      ohne Aufwand.
+    </h1>
+    <p class="hero-sub">
+      Permanent Make-up, Wimpernverlängerung &amp; mehr – präzise, hygienisch und typgerecht. 
+      Für Frauen, die unkompliziert und authentisch gut aussehen möchten.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#contact">Termin vereinbaren</a>
+      <a class="btn-outline" href="#services">Leistungen ansehen</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── STRIP ─── -->
+<div class="strip">
+  <div class="strip-item"><strong>9+</strong>Jahre Erfahrung</div>
+  <div class="strip-sep"></div>
+  <div class="strip-item"><strong>500+</strong>Zufriedene Kundinnen</div>
+  <div class="strip-sep"></div>
+  <div class="strip-item"><strong>100%</strong>Natürliche Ergebnisse</div>
+  <div class="strip-sep"></div>
+  <div class="strip-item"><strong>5★</strong>Kundenbewertungen</div>
+</div>
+
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-images reveal">
+    <img class="about-img" src="LesiabeiderArbeit.png" alt="Lesia bei der Arbeit" />
+    <img class="about-img" src="Beratung.png" alt="Beratung" />
+    <img class="about-img" src="studio.png" alt="Studio" />
+    <div class="about-badge">
+      <strong>9+</strong>
+      <span>Jahre<br/>Erfahrung</span>
+    </div>
+  </div>
+
+  <div class="about-text reveal">
+    <div>
+      <div class="section-label">Über mich</div>
+      <h2 class="section-title">Ich glaube an<br /><em>natürliche Schönheit,</em><br />die zu dir passt.</h2>
+    </div>
+    <p class="section-body">
+      Mein Name ist Lesia Afanasjewa. Seit über 9 Jahren arbeite ich mit Leidenschaft im Bereich 
+      Permanent Make-up und Lash-Styling. Mein Anspruch: ein Ergebnis, das dein Gesicht betont – 
+      nicht verändert. Dezent, präzise und immer auf dich abgestimmt.
+    </p>
+    <p class="section-body">
+      Ich arbeite ausschließlich mit hochwertigen Materialien, lege größten Wert auf Hygiene und 
+      nehme mir die Zeit, dich vorab ausführlich zu beraten. Denn nur wenn ich deine Wünsche 
+      wirklich verstehe, kann ich das perfekte Ergebnis für dich erzielen.
+    </p>
+    <div class="trust-row">
+      <div class="trust-item">
+        <strong>PMU</strong>
+        <span>Spezialisierung</span>
+      </div>
+      <div class="trust-item">
+        <strong>Lashes</strong>
+        <span>Wimpern-Expertin</span>
+      </div>
+      <div class="trust-item">
+        <strong>Braunfels</strong>
+        <span>Mein Studio</span>
+      </div>
+    </div>
+    <a class="btn-primary" href="#contact" style="align-self:flex-start; margin-top:.5rem;">Kostenlose Beratung</a>
+  </div>
+</section>
+
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">Leistungen</div>
+      <h2 class="section-title">Was ich für dich<br /><em>tun kann</em></h2>
+    </div>
+    <p class="services-note">
+      Alle Preise verstehen sich inklusive ausführlicher Beratung und Nachsorge-Empfehlung.
+    </p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <img class="service-img" src="eyes-1.jpg" alt="Wimpernverlängerung" />
+      <div class="service-name">Wimpernverlängerung</div>
+      <p class="service-desc">
+        Voluminöse, natürlich wirkende Wimpern – maßgeschneidert für deine Augenform und deinen Stil. 
+        Mit hochwertigen Materialien, die den natürlichen Wimpern schonen.
+      </p>
+      <div class="service-footer">
+        <span class="service-price">100 €</span>
+        <a class="service-link" href="#contact">Buchen →</a>
+      </div>
+    </div>
+
+    <div class="service-card featured reveal">
+      <img class="service-img" src="brows-3.jpg" alt="PMU Augenbrauen" />
+      <div class="service-name">PMU Augenbrauen</div>
+      <p class="service-desc">
+        Perfekt geformte Brauen, die dauerhaft definiert sind. Für ein ausgeruhtes, 
+        ausdrucksstarkes Gesicht – jeden Morgen, ohne Aufwand. Natürlich und typgerecht.
+      </p>
+      <div class="service-footer">
+        <span class="service-price">200 €</span>
+        <a class="service-link" href="#contact">Buchen →</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <img class="service-img" src="lips-3.jpg" alt="PMU Lippen" />
+      <div class="service-name">PMU Lippen</div>
+      <p class="service-desc">
+        Dauerhaft definierte Lippenkontur und natürliche Farbe. Ideal, um schmale Lippen zu 
+        betonen oder die Form harmonischer zu gestalten – dezent und elegant.
+      </p>
+      <div class="service-footer">
+        <span class="service-price">200 €</span>
+        <a class="service-link" href="#contact">Buchen →</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <img class="service-img" src="eyes-3.jpg" alt="Wimpernlifting" />
+      <div class="service-name">Wimpernlifting</div>
+      <p class="service-desc">
+        Deine natürlichen Wimpern werden dauerhaft aufgerollt und betont – ohne Extensions. 
+        Perfekt für einen wachen, frischen Blick, der bis zu 8 Wochen hält.
+      </p>
+      <div class="service-footer">
+        <span class="service-price">50 €</span>
+        <a class="service-link" href="#contact">Buchen →</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <img class="service-img" src="eyes-2.jpg" alt="Permanent Eyeliner" />
+      <div class="service-name">Permanent Eyeliner</div>
+      <p class="service-desc">
+        Ein präziser, dauerhafter Lidstrich, der deinen Blick betont – dezent oder 
+        ausdrucksstark, je nach Wunsch. Spart täglich wertvolle Zeit.
+      </p>
+      <div class="service-footer">
+        <span class="service-price">ab 150 €</span>
+        <a class="service-link" href="#contact">Buchen →</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <img class="service-img" src="lips-2.jpg" alt="Augenbrauen Styling" />
+      <div class="service-name">Augenbrauen Styling</div>
+      <p class="service-desc">
+        Formen, Färben, Waxing – für gepflegte, definierte Brauen ohne permanente Behandlung. 
+        Der perfekte Einstieg oder die ideale Ergänzung zu deinen Routine-Treatments.
+      </p>
+      <div class="service-footer">
+        <span class="service-price">20 €</span>
+        <a class="service-link" href="#contact">Buchen →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─── PORTFOLIO ─── -->
+<section id="portfolio">
+  <div class="reveal">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Meine Arbeiten<br /><em>sprechen für sich</em></h2>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item reveal">
+      <img src="lips-1.jpg" alt="PMU Lippen Vorher Nachher" />
+      <div class="portfolio-overlay"><span class="portfolio-label">PMU Lippen</span></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="eyes-1.jpg" alt="Wimpernverlängerung" />
+      <div class="portfolio-overlay"><span class="portfolio-label">Wimpernverlängerung</span></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="brows-3.jpg" alt="PMU Augenbrauen" />
+      <div class="portfolio-overlay"><span class="portfolio-label">PMU Augenbrauen</span></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="eyes-2.jpg" alt="Eyeliner" />
+      <div class="portfolio-overlay"><span class="portfolio-label">Permanent Eyeliner</span></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="lips-2.jpg" alt="Lippen Styling" />
+      <div class="portfolio-overlay"><span class="portfolio-label">Lippen Pigmentierung</span></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="eyes-3.jpg" alt="Wimpernlifting" />
+      <div class="portfolio-overlay"><span class="portfolio-label">Wimpernlifting</span></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img src="lips-3.jpg" alt="Natürliche Lippen" />
+      <div class="portfolio-overlay"><span class="portfolio-label">Natürliche Lippen</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── WHY US ─── -->
+<section id="why">
+  <div class="why-img-wrap reveal">
+    <img class="why-img" src="Screenshot%20from%202026-02-23%2016-50-16.png" alt="Lesia Afanasjewa" />
+    <div class="why-float">
+      <p>„Das Ergebnis wirkt so natürlich – ich bin begeistert!"</p>
+      <cite>Zufriedene Kundin</cite>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="section-label">Warum Lesia?</div>
+    <h2 class="section-title" style="margin-bottom:2.5rem;">Was mich von<br /><em>anderen unterscheidet</em></h2>
+
+    <div class="why-list">
+      <div class="why-item">
+        <span class="why-num">01</span>
+        <div>
+          <h3>Natürlich &amp; typgerecht</h3>
+          <p>Kein überzeichnetes, künstliches Ergebnis – ich arbeite präzise nach deiner Gesichtsstruktur. Das Ziel ist immer: betonen, nicht verändern.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-num">02</span>
+        <div>
+          <h3>Hygiene &amp; Sicherheit</h3>
+          <p>Höchste Hygienestandards sind für mich selbstverständlich. Ich arbeite ausschließlich mit zertifizierten, hochwertigen Materialien.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-num">03</span>
+        <div>
+          <h3>Individuelle Beratung</h3>
+          <p>Kein Termin ohne ausführliches Gespräch. Ich nehme mir Zeit, deine Wünsche zu verstehen – und berate dich ehrlich, was wirklich zu dir passt.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-num">04</span>
+        <div>
+          <h3>9+ Jahre Erfahrung</h3>
+          <p>Hunderte erfolgreiche Behandlungen, kontinuierliche Weiterbildung und echter Erfahrungsschatz – dein Vertrauen ist gut aufgehoben.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="section-label reveal">Kundenstimmen</div>
+  <h2 class="section-title reveal">Was meine Kundinnen<br /><em>sagen</em></h2>
+
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">„Ich hatte große Angst, dass die Brauen zu künstlich wirken. Lesia hat mich so gut beraten und das Ergebnis ist absolut natürlich. Ich bin überglücklich!"</p>
+      <span class="testi-author">Maria S. · PMU Augenbrauen</span>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">„Das Wimpernlifting war meine beste Entscheidung. Ich sehe jeden Morgen wach aus, ohne irgendwas zu tun. Lesia erklärt alles super und man fühlt sich sehr wohl."</p>
+      <span class="testi-author">Jana K. · Wimpernlifting</span>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">„Sauber, hygienisch, professionell. Lesia nimmt sich wirklich Zeit und das Ergebnis der PMU Lippen ist so schön dezent. Genau das, was ich mir gewünscht hatte."</p>
+      <span class="testi-author">Anna L. · PMU Lippen</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── PROCESS ─── -->
+<section id="process">
+  <div class="reveal">
+    <div class="section-label">Ablauf</div>
+    <h2 class="section-title">So läuft dein Termin<br /><em>bei mir ab</em></h2>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Kostenlose Beratung</div>
+      <p class="step-desc">Wir sprechen ausführlich über deine Wünsche, Erwartungen und was wirklich zu deinem Gesicht passt. Ehrlich und ohne Verkaufsdruck.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Planung &amp; Vorbereitung</div>
+      <p class="step-desc">Gemeinsam legen wir Form, Farbe und Technik fest. Ich erkläre jeden Schritt – damit du genau weißt, was dich erwartet.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">Professionelle Behandlung</div>
+      <p class="step-desc">Mit höchster Präzision und in steriler Umgebung führe ich deine Behandlung durch. Dein Komfort und Sicherheit stehen an erster Stelle.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">Nachsorge &amp; Ergebnis</div>
+      <p class="step-desc">Ich gebe dir genaue Pflegehinweise mit auf den Weg und stehe für Fragen danach zur Verfügung. Bei PMU ist ein Nachfüll-Termin inklusive.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <div>
+      <div class="section-label">Kontakt</div>
+      <h2 class="section-title">Lass uns deinen<br /><em>Wunschtermin</em><br />finden</h2>
+    </div>
+    <div class="contact-item">
+      <h4>Standort</h4>
+      <p>Braunfels &amp; Umgebung<br />Lahn-Dill-Kreis, Hessen<br />Auch erreichbar aus Wetzlar, Aßlar, Gießen, Weilburg</p>
+    </div>
+    <div class="contact-item">
+      <h4>Erreichbarkeit</h4>
+      <p>Mo–Fr: 9:00–19:00 Uhr<br />Sa: nach Vereinbarung</p>
+    </div>
+    <div class="contact-item">
+      <h4>Direktkontakt</h4>
+      <p><a href="tel:+49XXXXXXXXXX">+49 (0) XXX XXX XXXX</a></p>
+    </div>
+    <div class="contact-item">
+      <h4>Social Media</h4>
+      <div class="contact-social">
+        <a class="social-link" href="#" target="_blank">↗ Instagram</a>
+        <a class="social-link" href="#" target="_blank">↗ WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form reveal">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;margin-bottom:.5rem;">Terminanfrage</h3>
+    <p style="font-size:.84rem;font-weight:300;color:var(--soft);margin-bottom:1rem;">Ich melde mich innerhalb von 24 Stunden bei dir.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Vorname</label>
+        <input type="text" placeholder="Dein Vorname" />
+      </div>
+      <div class="form-group">
+        <label>Nachname</label>
+        <input type="text" placeholder="Dein Nachname" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>E-Mail oder Telefon</label>
+      <input type="text" placeholder="Wie kann ich dich erreichen?" />
+    </div>
+
+    <div class="form-group">
+      <label>Gewünschte Leistung</label>
+      <select>
+        <option value="">Bitte wählen …</option>
+        <option>Wimpernverlängerung – 100 €</option>
+        <option>PMU Augenbrauen – 200 €</option>
+        <option>PMU Lippen – 200 €</option>
+        <option>Wimpernlifting – 50 €</option>
+        <option>Augenbrauen Styling – 20 €</option>
+        <option>Permanent Eyeliner – ab 150 €</option>
+        <option>Ich bin noch unsicher / Beratungsgespräch</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Nachricht (optional)</label>
+      <textarea rows="4" placeholder="Hast du besondere Wünsche oder Fragen?"></textarea>
+    </div>
+
+    <button class="form-submit">Anfrage senden →</button>
+    <p style="font-size:.72rem;color:var(--soft);margin-top:.8rem;">Die erste Beratung ist für dich kostenlos und unverbindlich.</p>
+  </div>
+</section>
+
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <a class="footer-logo" href="#">Lesia <span>Afanasjewa</span></a>
+  <span>© 2026 · Permanent Make-up &amp; Beauty · Braunfels</span>
+  <span>Impressum · Datenschutz</span>
+</footer>
+
+
+<!-- ─── JS: Scroll Reveal ─── -->
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger children in grids
+  document.querySelectorAll('.services-grid .service-card, .portfolio-grid .portfolio-item, .testimonials-grid .testi-card, .process-step').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.12}s`;
+  });
+
+  const i18n = {
+    de: {
+      metaTitle: "Lesia Afanasjewa · Permanent Make-up & Beauty · Braunfels",
+      metaDescription: "Natürliche Schönheit. Präzise Technik. Permanent Make-up, Wimpernverlängerung & mehr in Braunfels & Wetzlar. 9+ Jahre Erfahrung.",
+      navLinks: ["Über mich", "Leistungen", "Portfolio", "Ablauf", "Kontakt"],
+      navCta: "Termin buchen",
+      heroTag: "Braunfels · Wetzlar · Region Lahn-Dill",
+      heroTitle: "Natürlich schön –<br /><em>jeden Morgen,</em><br />ohne Aufwand.",
+      heroSub: "Permanent Make-up, Wimpernverlängerung & mehr – präzise, hygienisch und typgerecht. Für Frauen, die unkompliziert und authentisch gut aussehen möchten.",
+      heroButtons: ["Termin vereinbaren", "Leistungen ansehen"],
+      stripItems: ["Jahre Erfahrung", "Zufriedene Kundinnen", "Natürliche Ergebnisse", "Kundenbewertungen"],
+      aboutImageAlts: ["Lesia bei der Arbeit", "Beratung", "Studio"],
+      aboutBadge: "Jahre<br/>Erfahrung",
+      aboutLabel: "Über mich",
+      aboutTitle: "Ich glaube an<br /><em>natürliche Schönheit,</em><br />die zu dir passt.",
+      aboutParagraphs: [
+        "Mein Name ist Lesia Afanasjewa. Seit über 9 Jahren arbeite ich mit Leidenschaft im Bereich Permanent Make-up und Lash-Styling. Mein Anspruch: ein Ergebnis, das dein Gesicht betont – nicht verändert. Dezent, präzise und immer auf dich abgestimmt.",
+        "Ich arbeite ausschließlich mit hochwertigen Materialien, lege größten Wert auf Hygiene und nehme mir die Zeit, dich vorab ausführlich zu beraten. Denn nur wenn ich deine Wünsche wirklich verstehe, kann ich das perfekte Ergebnis für dich erzielen."
+      ],
+      trustSpans: ["Spezialisierung", "Wimpern-Expertin", "Mein Studio"],
+      aboutCta: "Kostenlose Beratung",
+      servicesLabel: "Leistungen",
+      servicesTitle: "Was ich für dich<br /><em>tun kann</em>",
+      servicesNote: "Alle Preise verstehen sich inklusive ausführlicher Beratung und Nachsorge-Empfehlung.",
+      serviceCards: [
+        {
+          name: "Wimpernverlängerung",
+          desc: "Voluminöse, natürlich wirkende Wimpern – maßgeschneidert für deine Augenform und deinen Stil. Mit hochwertigen Materialien, die den natürlichen Wimpern schonen.",
+          alt: "Wimpernverlängerung"
+        },
+        {
+          name: "PMU Augenbrauen",
+          desc: "Perfekt geformte Brauen, die dauerhaft definiert sind. Für ein ausgeruhtes, ausdrucksstarkes Gesicht – jeden Morgen, ohne Aufwand. Natürlich und typgerecht.",
+          alt: "PMU Augenbrauen"
+        },
+        {
+          name: "PMU Lippen",
+          desc: "Dauerhaft definierte Lippenkontur und natürliche Farbe. Ideal, um schmale Lippen zu betonen oder die Form harmonischer zu gestalten – dezent und elegant.",
+          alt: "PMU Lippen"
+        },
+        {
+          name: "Wimpernlifting",
+          desc: "Deine natürlichen Wimpern werden dauerhaft aufgerollt und betont – ohne Extensions. Perfekt für einen wachen, frischen Blick, der bis zu 8 Wochen hält.",
+          alt: "Wimpernlifting"
+        },
+        {
+          name: "Permanent Eyeliner",
+          desc: "Ein präziser, dauerhafter Lidstrich, der deinen Blick betont – dezent oder ausdrucksstark, je nach Wunsch. Spart täglich wertvolle Zeit.",
+          alt: "Permanent Eyeliner"
+        },
+        {
+          name: "Augenbrauen Styling",
+          desc: "Formen, Färben, Waxing – für gepflegte, definierte Brauen ohne permanente Behandlung. Der perfekte Einstieg oder die ideale Ergänzung zu deinen Routine-Treatments.",
+          alt: "Augenbrauen Styling"
+        }
+      ],
+      bookLink: "Buchen →",
+      portfolioLabel: "Portfolio",
+      portfolioTitle: "Meine Arbeiten<br /><em>sprechen für sich</em>",
+      portfolioOverlays: ["PMU Lippen", "Wimpernverlängerung", "PMU Augenbrauen", "Permanent Eyeliner", "Lippen Pigmentierung", "Wimpernlifting", "Natürliche Lippen"],
+      portfolioAlts: ["PMU Lippen Vorher Nachher", "Wimpernverlängerung", "PMU Augenbrauen", "Eyeliner", "Lippen Styling", "Wimpernlifting", "Natürliche Lippen"],
+      whyImageAlt: "Lesia Afanasjewa",
+      whyQuote: "„Das Ergebnis wirkt so natürlich – ich bin begeistert!\"",
+      whyCite: "Zufriedene Kundin",
+      whyLabel: "Warum Lesia?",
+      whyTitle: "Was mich von<br /><em>anderen unterscheidet</em>",
+      whyItems: [
+        {
+          title: "Natürlich & typgerecht",
+          desc: "Kein überzeichnetes, künstliches Ergebnis – ich arbeite präzise nach deiner Gesichtsstruktur. Das Ziel ist immer: betonen, nicht verändern."
+        },
+        {
+          title: "Hygiene & Sicherheit",
+          desc: "Höchste Hygienestandards sind für mich selbstverständlich. Ich arbeite ausschließlich mit zertifizierten, hochwertigen Materialien."
+        },
+        {
+          title: "Individuelle Beratung",
+          desc: "Kein Termin ohne ausführliches Gespräch. Ich nehme mir Zeit, deine Wünsche zu verstehen – und berate dich ehrlich, was wirklich zu dir passt."
+        },
+        {
+          title: "9+ Jahre Erfahrung",
+          desc: "Hunderte erfolgreiche Behandlungen, kontinuierliche Weiterbildung und echter Erfahrungsschatz – dein Vertrauen ist gut aufgehoben."
+        }
+      ],
+      testimonialsLabel: "Kundenstimmen",
+      testimonialsTitle: "Was meine Kundinnen<br /><em>sagen</em>",
+      testimonials: [
+        {
+          text: "„Ich hatte große Angst, dass die Brauen zu künstlich wirken. Lesia hat mich so gut beraten und das Ergebnis ist absolut natürlich. Ich bin überglücklich!\"",
+          author: "Maria S. · PMU Augenbrauen"
+        },
+        {
+          text: "„Das Wimpernlifting war meine beste Entscheidung. Ich sehe jeden Morgen wach aus, ohne irgendwas zu tun. Lesia erklärt alles super und man fühlt sich sehr wohl.\"",
+          author: "Jana K. · Wimpernlifting"
+        },
+        {
+          text: "„Sauber, hygienisch, professionell. Lesia nimmt sich wirklich Zeit und das Ergebnis der PMU Lippen ist so schön dezent. Genau das, was ich mir gewünscht hatte.\"",
+          author: "Anna L. · PMU Lippen"
+        }
+      ],
+      processLabel: "Ablauf",
+      processTitle: "So läuft dein Termin<br /><em>bei mir ab</em>",
+      processSteps: [
+        {
+          title: "Kostenlose Beratung",
+          desc: "Wir sprechen ausführlich über deine Wünsche, Erwartungen und was wirklich zu deinem Gesicht passt. Ehrlich und ohne Verkaufsdruck."
+        },
+        {
+          title: "Planung & Vorbereitung",
+          desc: "Gemeinsam legen wir Form, Farbe und Technik fest. Ich erkläre jeden Schritt – damit du genau weißt, was dich erwartet."
+        },
+        {
+          title: "Professionelle Behandlung",
+          desc: "Mit höchster Präzision und in steriler Umgebung führe ich deine Behandlung durch. Dein Komfort und Sicherheit stehen an erster Stelle."
+        },
+        {
+          title: "Nachsorge & Ergebnis",
+          desc: "Ich gebe dir genaue Pflegehinweise mit auf den Weg und stehe für Fragen danach zur Verfügung. Bei PMU ist ein Nachfüll-Termin inklusive."
+        }
+      ],
+      contactLabel: "Kontakt",
+      contactTitle: "Lass uns deinen<br /><em>Wunschtermin</em><br />finden",
+      contactBlocks: {
+        locationTitle: "Standort",
+        locationText: "Braunfels & Umgebung<br />Lahn-Dill-Kreis, Hessen<br />Auch erreichbar aus Wetzlar, Aßlar, Gießen, Weilburg",
+        reachTitle: "Erreichbarkeit",
+        reachText: "Mo–Fr: 9:00–19:00 Uhr<br />Sa: nach Vereinbarung",
+        directTitle: "Direktkontakt",
+        socialTitle: "Social Media",
+        socialLinks: ["↗ Instagram", "↗ WhatsApp"]
+      },
+      form: {
+        title: "Terminanfrage",
+        subtitle: "Ich melde mich innerhalb von 24 Stunden bei dir.",
+        labels: ["Vorname", "Nachname", "E-Mail oder Telefon", "Gewünschte Leistung", "Nachricht (optional)"],
+        placeholders: ["Dein Vorname", "Dein Nachname", "Wie kann ich dich erreichen?", "Hast du besondere Wünsche oder Fragen?"],
+        options: [
+          "Bitte wählen …",
+          "Wimpernverlängerung – 100 €",
+          "PMU Augenbrauen – 200 €",
+          "PMU Lippen – 200 €",
+          "Wimpernlifting – 50 €",
+          "Augenbrauen Styling – 20 €",
+          "Permanent Eyeliner – ab 150 €",
+          "Ich bin noch unsicher / Beratungsgespräch"
+        ],
+        submit: "Anfrage senden →",
+        note: "Die erste Beratung ist für dich kostenlos und unverbindlich."
+      },
+      footer: [
+        "© 2026 · Permanent Make-up & Beauty · Braunfels",
+        "Impressum · Datenschutz"
+      ],
+      alert: "Vielen Dank für deine Anfrage! Ich melde mich bald bei dir. 💛"
+    },
+    ru: {
+      metaTitle: "Леся Афанасьева · Перманентный макияж и Beauty · Braunfels",
+      metaDescription: "Естественная красота. Точная техника. Перманентный макияж, наращивание ресниц и другие услуги в Braunfels и Wetzlar. Опыт 9+ лет.",
+      navLinks: ["Обо мне", "Услуги", "Портфолио", "Этапы", "Контакты"],
+      navCta: "Записаться",
+      heroTag: "Braunfels · Wetzlar · регион Lahn-Dill",
+      heroTitle: "Естественная красота —<br /><em>каждое утро,</em><br />без лишних усилий.",
+      heroSub: "Перманентный макияж, наращивание ресниц и другие услуги — точно, гигиенично и с учетом ваших особенностей. Для женщин, которые хотят выглядеть красиво и естественно каждый день.",
+      heroButtons: ["Записаться", "Смотреть услуги"],
+      stripItems: ["Лет опыта", "Довольных клиенток", "Естественный результат", "Отзывы клиентов"],
+      aboutImageAlts: ["Леся за работой", "Консультация", "Студия"],
+      aboutBadge: "Лет<br/>опыта",
+      aboutLabel: "Обо мне",
+      aboutTitle: "Я верю в<br /><em>естественную красоту,</em><br />которая подходит именно тебе.",
+      aboutParagraphs: [
+        "Меня зовут Леся Афанасьева. Уже более 9 лет я с любовью работаю в сфере перманентного макияжа и lash-стайлинга. Моя цель — результат, который подчеркивает лицо, а не меняет его. Деликатно, точно и всегда индивидуально.",
+        "Я работаю только с качественными материалами, строго соблюдаю гигиену и обязательно уделяю время подробной консультации. Только когда я понимаю ваши желания, я могу создать действительно идеальный результат."
+      ],
+      trustSpans: ["Специализация", "Эксперт по ресницам", "Моя студия"],
+      aboutCta: "Бесплатная консультация",
+      servicesLabel: "Услуги",
+      servicesTitle: "Чем я могу<br /><em>помочь тебе</em>",
+      servicesNote: "Все цены включают подробную консультацию и рекомендации по уходу после процедуры.",
+      serviceCards: [
+        {
+          name: "Наращивание ресниц",
+          desc: "Объемные и естественные ресницы, подобранные под форму глаз и ваш стиль. Использую качественные материалы, бережные к натуральным ресницам.",
+          alt: "Наращивание ресниц"
+        },
+        {
+          name: "ПМ бровей",
+          desc: "Идеально оформленные брови с долговременным эффектом. Для отдохнувшего и выразительного лица — каждое утро без усилий. Естественно и гармонично.",
+          alt: "Перманентный макияж бровей"
+        },
+        {
+          name: "ПМ губ",
+          desc: "Четкий контур и естественный оттенок губ надолго. Идеально, чтобы подчеркнуть тонкие губы или скорректировать форму — мягко и элегантно.",
+          alt: "Перманентный макияж губ"
+        },
+        {
+          name: "Ламинирование ресниц",
+          desc: "Натуральные ресницы подкручиваются и визуально становятся выразительнее — без наращивания. Свежий открытый взгляд до 8 недель.",
+          alt: "Ламинирование ресниц"
+        },
+        {
+          name: "Перманентный eyeliner",
+          desc: "Аккуратная долговременная стрелка, которая подчеркивает взгляд — деликатная или более выразительная, по вашему желанию. Экономит время каждый день.",
+          alt: "Перманентный eyeliner"
+        },
+        {
+          name: "Оформление бровей",
+          desc: "Форма, окрашивание, воск — ухоженные и аккуратные брови без перманента. Идеально как первый шаг или как дополнение к регулярному уходу.",
+          alt: "Оформление бровей"
+        }
+      ],
+      bookLink: "Записаться →",
+      portfolioLabel: "Портфолио",
+      portfolioTitle: "Мои работы<br /><em>говорят сами за себя</em>",
+      portfolioOverlays: ["ПМ губ", "Наращивание ресниц", "ПМ бровей", "Перманентный eyeliner", "Пигментация губ", "Ламинирование ресниц", "Естественные губы"],
+      portfolioAlts: ["ПМ губ до и после", "Наращивание ресниц", "ПМ бровей", "Eyeliner", "Оформление губ", "Ламинирование ресниц", "Естественные губы"],
+      whyImageAlt: "Леся Афанасьева",
+      whyQuote: "«Результат выглядит так естественно — я в восторге!»",
+      whyCite: "Довольная клиентка",
+      whyLabel: "Почему Леся?",
+      whyTitle: "Что отличает меня<br /><em>от других</em>",
+      whyItems: [
+        {
+          title: "Естественно и индивидуально",
+          desc: "Никакого «нарисованного» эффекта — я работаю точно по анатомии лица. Цель всегда одна: подчеркнуть, а не изменить."
+        },
+        {
+          title: "Гигиена и безопасность",
+          desc: "Высокие стандарты гигиены для меня обязательны. Использую только сертифицированные и качественные материалы."
+        },
+        {
+          title: "Индивидуальная консультация",
+          desc: "Ни одной процедуры без подробного разговора. Я внимательно слушаю ваши пожелания и честно советую, что действительно подойдет."
+        },
+        {
+          title: "Опыт 9+ лет",
+          desc: "Сотни успешных процедур, постоянное обучение и большой практический опыт — вашему доверию есть надежная опора."
+        }
+      ],
+      testimonialsLabel: "Отзывы",
+      testimonialsTitle: "Что говорят мои клиентки<br /><em>после процедур</em>",
+      testimonials: [
+        {
+          text: "«Я очень боялась, что брови будут выглядеть неестественно. Леся все подробно объяснила, и результат получился идеально натуральным. Я очень счастлива!»",
+          author: "Maria S. · ПМ бровей"
+        },
+        {
+          text: "«Ламинирование ресниц было моим лучшим решением. Каждое утро взгляд свежий, и ничего не нужно делать. Леся все объясняет понятно, чувствуешь себя очень комфортно.»",
+          author: "Jana K. · Ламинирование ресниц"
+        },
+        {
+          text: "«Чисто, гигиенично, профессионально. Леся действительно уделяет время, а результат ПМ губ получился очень деликатным. Именно то, что я хотела.»",
+          author: "Anna L. · ПМ губ"
+        }
+      ],
+      processLabel: "Этапы",
+      processTitle: "Как проходит твоя запись<br /><em>у меня</em>",
+      processSteps: [
+        {
+          title: "Бесплатная консультация",
+          desc: "Подробно обсуждаем ваши пожелания, ожидания и что действительно подходит вашему лицу. Честно и без навязывания."
+        },
+        {
+          title: "План и подготовка",
+          desc: "Вместе определяем форму, цвет и технику. Я объясняю каждый шаг, чтобы вы точно понимали, чего ожидать."
+        },
+        {
+          title: "Профессиональная процедура",
+          desc: "В стерильных условиях и с высокой точностью выполняю процедуру. Ваш комфорт и безопасность для меня на первом месте."
+        },
+        {
+          title: "Уход и результат",
+          desc: "Вы получите четкие рекомендации по уходу, и я остаюсь на связи для вопросов. Для ПМ предусмотрена коррекция."
+        }
+      ],
+      contactLabel: "Контакты",
+      contactTitle: "Давай подберем твой<br /><em>идеальный слот</em><br />для записи",
+      contactBlocks: {
+        locationTitle: "Локация",
+        locationText: "Braunfels и окрестности<br />район Lahn-Dill, Hessen<br />Также удобно из Wetzlar, Aßlar, Gießen, Weilburg",
+        reachTitle: "Часы работы",
+        reachText: "Пн–Пт: 9:00–19:00<br />Сб: по договоренности",
+        directTitle: "Прямой контакт",
+        socialTitle: "Соцсети",
+        socialLinks: ["↗ Instagram", "↗ WhatsApp"]
+      },
+      form: {
+        title: "Заявка на запись",
+        subtitle: "Я свяжусь с вами в течение 24 часов.",
+        labels: ["Имя", "Фамилия", "E-mail или телефон", "Интересующая услуга", "Сообщение (необязательно)"],
+        placeholders: ["Ваше имя", "Ваша фамилия", "Как с вами связаться?", "Есть особые пожелания или вопросы?"],
+        options: [
+          "Выберите услугу …",
+          "Наращивание ресниц — 100 €",
+          "ПМ бровей — 200 €",
+          "ПМ губ — 200 €",
+          "Ламинирование ресниц — 50 €",
+          "Оформление бровей — 20 €",
+          "Перманентный eyeliner — от 150 €",
+          "Пока не уверена / нужна консультация"
+        ],
+        submit: "Отправить заявку →",
+        note: "Первая консультация для вас бесплатна и ни к чему не обязывает."
+      },
+      footer: [
+        "© 2026 · Перманентный макияж и Beauty · Braunfels",
+        "Импрессум · Защита данных"
+      ],
+      alert: "Спасибо за заявку! Я скоро свяжусь с вами. 💛"
+    }
+  };
+
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => Array.from(document.querySelectorAll(selector));
+  let activeLang = "de";
+
+  const applyLanguage = lang => {
+    const t = i18n[lang] || i18n.de;
+    activeLang = lang in i18n ? lang : "de";
+    document.documentElement.lang = activeLang;
+    document.title = t.metaTitle;
+    const description = $('meta[name="description"]');
+    if (description) description.setAttribute('content', t.metaDescription);
+
+    $$('.nav-links a').forEach((el, i) => { el.textContent = t.navLinks[i]; });
+    $('.nav-cta').textContent = t.navCta;
+    $('.lang-switch').setAttribute('aria-label', activeLang === "ru" ? "Язык" : "Sprache");
+
+    $('.hero-tag').textContent = t.heroTag;
+    $('.hero-title').innerHTML = t.heroTitle;
+    $('.hero-sub').textContent = t.heroSub;
+    const heroButtons = $$('.hero-btns a');
+    heroButtons[0].textContent = t.heroButtons[0];
+    heroButtons[1].textContent = t.heroButtons[1];
+
+    $$('.strip-item').forEach((item, i) => {
+      const strongText = item.querySelector('strong') ? item.querySelector('strong').textContent : "";
+      item.innerHTML = `<strong>${strongText}</strong>${t.stripItems[i]}`;
+    });
+
+    const aboutImages = $$('#about .about-img');
+    aboutImages.forEach((img, i) => { img.alt = t.aboutImageAlts[i]; });
+    $('.about-badge span').innerHTML = t.aboutBadge;
+    $('#about .section-label').textContent = t.aboutLabel;
+    $('#about .section-title').innerHTML = t.aboutTitle;
+    const aboutParagraphs = $$('#about .section-body');
+    aboutParagraphs[0].textContent = t.aboutParagraphs[0];
+    aboutParagraphs[1].textContent = t.aboutParagraphs[1];
+    $$('#about .trust-item span').forEach((el, i) => { el.textContent = t.trustSpans[i]; });
+    $('#about .btn-primary').textContent = t.aboutCta;
+
+    $('#services .section-label').textContent = t.servicesLabel;
+    $('#services .section-title').innerHTML = t.servicesTitle;
+    $('.services-note').textContent = t.servicesNote;
+    $$('.services-grid .service-card').forEach((card, i) => {
+      card.querySelector('.service-name').textContent = t.serviceCards[i].name;
+      card.querySelector('.service-desc').textContent = t.serviceCards[i].desc;
+      card.querySelector('.service-link').textContent = t.bookLink;
+      card.querySelector('.service-img').alt = t.serviceCards[i].alt;
+    });
+
+    $('#portfolio .section-label').textContent = t.portfolioLabel;
+    $('#portfolio .section-title').innerHTML = t.portfolioTitle;
+    $$('#portfolio .portfolio-label').forEach((el, i) => { el.textContent = t.portfolioOverlays[i]; });
+    $$('#portfolio .portfolio-item img').forEach((img, i) => { img.alt = t.portfolioAlts[i]; });
+
+    $('.why-img').alt = t.whyImageAlt;
+    $('.why-float p').textContent = t.whyQuote;
+    $('.why-float cite').textContent = t.whyCite;
+    $('#why .section-label').textContent = t.whyLabel;
+    $('#why .section-title').innerHTML = t.whyTitle;
+    $$('#why .why-item').forEach((item, i) => {
+      item.querySelector('h3').textContent = t.whyItems[i].title;
+      item.querySelector('p').textContent = t.whyItems[i].desc;
+    });
+
+    $('#testimonials .section-label').textContent = t.testimonialsLabel;
+    $('#testimonials .section-title').innerHTML = t.testimonialsTitle;
+    $$('#testimonials .testi-card').forEach((card, i) => {
+      card.querySelector('.testi-text').textContent = t.testimonials[i].text;
+      card.querySelector('.testi-author').textContent = t.testimonials[i].author;
+    });
+
+    $('#process .section-label').textContent = t.processLabel;
+    $('#process .section-title').innerHTML = t.processTitle;
+    $$('#process .process-step').forEach((step, i) => {
+      step.querySelector('.step-title').textContent = t.processSteps[i].title;
+      step.querySelector('.step-desc').textContent = t.processSteps[i].desc;
+    });
+
+    $('#contact .section-label').textContent = t.contactLabel;
+    $('#contact .section-title').innerHTML = t.contactTitle;
+    const contactItems = $$('#contact .contact-item');
+    contactItems[0].querySelector('h4').textContent = t.contactBlocks.locationTitle;
+    contactItems[0].querySelector('p').innerHTML = t.contactBlocks.locationText;
+    contactItems[1].querySelector('h4').textContent = t.contactBlocks.reachTitle;
+    contactItems[1].querySelector('p').innerHTML = t.contactBlocks.reachText;
+    contactItems[2].querySelector('h4').textContent = t.contactBlocks.directTitle;
+    contactItems[3].querySelector('h4').textContent = t.contactBlocks.socialTitle;
+    $$('#contact .social-link').forEach((link, i) => { link.textContent = t.contactBlocks.socialLinks[i]; });
+
+    $('.contact-form h3').textContent = t.form.title;
+    $('.contact-form h3 + p').textContent = t.form.subtitle;
+    $$('.contact-form label').forEach((label, i) => { label.textContent = t.form.labels[i]; });
+    const textInputs = $$('.contact-form input[type="text"]');
+    textInputs[0].setAttribute('placeholder', t.form.placeholders[0]);
+    textInputs[1].setAttribute('placeholder', t.form.placeholders[1]);
+    textInputs[2].setAttribute('placeholder', t.form.placeholders[2]);
+    $('.contact-form textarea').setAttribute('placeholder', t.form.placeholders[3]);
+    $$('.contact-form select option').forEach((option, i) => { option.textContent = t.form.options[i]; });
+    $('.form-submit').textContent = t.form.submit;
+    $('.form-submit + p').textContent = t.form.note;
+
+    const footerItems = $$('footer span');
+    footerItems[0].textContent = t.footer[0];
+    footerItems[1].textContent = t.footer[1];
+
+    $$('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === activeLang);
+    });
+    localStorage.setItem('lesia-lang', activeLang);
+  };
+
+  $$('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+  });
+
+  const savedLanguage = localStorage.getItem('lesia-lang');
+  applyLanguage(savedLanguage && i18n[savedLanguage] ? savedLanguage : "de");
+
+  // Form submit handler (demo)
+  document.querySelector('.form-submit').addEventListener('click', () => {
+    alert(i18n[activeLang].alert);
+  });
+</script>
+
+</body>
+</html>
