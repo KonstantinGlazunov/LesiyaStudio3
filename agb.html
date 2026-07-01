@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGB · Lesya Afanasyeva</title>
+  <style>
+    :root { --bg:#f7f4f2; --card:#fff; --text:#2b2b2b; --soft:#5a5a5a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: "Jost", sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 2.2rem 1.25rem 4rem; position: relative; }
+    .close-btn {
+      position: absolute;
+      top: .35rem;
+      right: 1.6rem;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      border: 1px solid #d9cec5;
+      background: rgba(247,244,242,.95);
+      color: var(--text);
+      font-size: 1.5rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      z-index: 8;
+      transition: transform .2s, background .2s;
+    }
+    .close-btn:hover { background: #fff; transform: translateY(-1px); }
+    @media (max-width: 720px) {
+      .wrap { padding-top: 1.8rem; }
+      .close-btn { right: 1.1rem; top: .25rem; }
+    }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(2rem,4vw,3.2rem); margin:.5rem 0 .5rem; }
+    .intro { color: var(--soft); margin-bottom: 1.6rem; }
+    .card { background:var(--card); border-radius: 1rem; padding:1.4rem; margin-bottom:1rem; }
+    h2 { font-size:1.1rem; margin:.1rem 0 .7rem; }
+    p { margin:.35rem 0; line-height:1.7; color:#444; }
+  </style>
+</head>
+<body>
+  <a class="close-btn" href="#" aria-label="Zurück" title="Schließen">&times;</a>
+  
+  <main class="wrap">
+    <h1>Allgemeine Geschäftsbedingungen</h1>
+    <p class="intro">Diese Allgemeinen Geschäftsbedingungen gelten für die Vereinbarung und Durchführung von psychologischen Beratungsleistungen über diese Website oder nach individueller Kontaktaufnahme.</p>
+
+    <section class="card"><h2>1. Geltungsbereich</h2><p>Diese AGB gelten für sämtliche Beratungsleistungen von Lesya Afanasyeva gegenüber Verbraucherinnen, Verbrauchern und sonstigen Auftraggebenden, soweit nichts Abweichendes schriftlich vereinbart wurde.</p></section>
+    <section class="card"><h2>2. Leistungsgegenstand</h2><p>Gegenstand des Angebots sind psychologische Beratungs- und Begleitgespräche. Es wird kein bestimmter Erfolg geschuldet.</p><p>Die Leistungen stellen keine Heilbehandlung, Psychotherapie, medizinische Diagnose, Rechts- oder Steuerberatung dar und ersetzen keine notwendige fachliche Behandlung durch approbierte oder anderweitig befugte Berufsgruppen.</p></section>
+    <section class="card"><h2>3. Vertragsschluss</h2><p>Die Darstellung der Leistungen auf dieser Website stellt noch kein verbindliches Angebot zum Abschluss eines Vertrages dar.</p><p>Ein Vertrag kommt erst zustande, wenn ein Beratungstermin nach einer individuellen Anfrage ausdrücklich bestätigt wurde.</p></section>
+    <section class="card"><h2>4. Preise und Fälligkeit</h2><p>Honorare, Leistungsumfang und Zahlungsmodalitäten werden individuell vor der Terminvereinbarung abgestimmt.</p><p>Soweit nichts anderes vereinbart ist, ist die Vergütung unmittelbar nach Erbringung der Leistung ohne Abzug fällig.</p></section>
+    <section class="card"><h2>5. Termine und Mitwirkung</h2><p>Vereinbarte Termine sind verbindlich. Terminverschiebungen oder Absagen sollten möglichst frühzeitig mitgeteilt werden.</p><p>Eine vertrauensvolle und wahrheitsgemäße Mitwirkung der ratsuchenden Person ist Voraussetzung für eine sinnvolle Beratungsarbeit.</p></section>
+    <section class="card"><h2>6. Haftung</h2><p>Es wird unbeschränkt gehaftet für Vorsatz und grobe Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit.</p><p>Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung, soweit gesetzlich zulässig, ausgeschlossen.</p></section>
+    <section class="card"><h2>7. Vertraulichkeit und Datenschutz</h2><p>Persönliche Inhalte aus Beratungen werden vertraulich behandelt. Gesetzliche Offenlegungs- oder Mitwirkungspflichten bleiben unberührt.</p><p>Im Übrigen gilt die Datenschutzerklärung dieser Website.</p></section>
+    <section class="card"><h2>8. Schlussbestimmungen</h2><p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts, soweit dem keine zwingenden verbraucherschützenden Vorschriften entgegenstehen.</p><p>Sollten einzelne Bestimmungen dieser AGB ganz oder teilweise unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.</p></section>
+  </main>
+
+  <script>
+    document.querySelector('.close-btn').addEventListener('click', function(e){
+      e.preventDefault();
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+</body>
+</html>

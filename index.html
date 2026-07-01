@@ -7,7 +7,7 @@
   <meta name="description" content="Natürliche Schönheit. Präzise Technik. Permanent Make-up, Wimpernverlängerung & mehr in Braunfels & Wetzlar. 9+ Jahre Erfahrung." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Infant:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -133,13 +133,24 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(3rem, 6vw, 5.5rem);
       font-weight: 300; line-height: 1.07;
-      color: #fff; margin-bottom: 1.6rem;
+      color: #fff;
+      margin: 0 0 1.6rem;
     }
     .hero-title em { font-style: italic; color: var(--gold-lt); }
+    html[lang="ru"] .hero-title {
+      font-family: 'Cormorant Infant', 'Cormorant Garamond', serif;
+      font-size: clamp(2.35rem, 4.9vw, 4.6rem);
+      line-height: 1.16;
+      letter-spacing: .01em;
+    }
+    html[lang="ru"] .hero-title em {
+      font-style: normal;
+      font-weight: 500;
+    }
     .hero-sub {
       font-size: .9rem; font-weight: 300; line-height: 1.9;
       color: rgba(255,255,255,.75); max-width: 520px;
-      margin-bottom: 2.6rem;
+      margin: 0 0 2.6rem;
     }
     .hero-btns { display: flex; gap: 1.2rem; flex-wrap: wrap; }
     .btn-primary {
@@ -175,6 +186,287 @@
     .strip-item strong { color: var(--gold-lt); font-weight: 500; display: block; font-size: 1rem; margin-bottom: .2rem; letter-spacing: .04em; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
     .strip-sep { width: 1px; height: 2.5rem; background: rgba(255,255,255,.15); flex-shrink: 0; }
 
+    /* ───── HERO REFERENCE BLOCK ───── */
+    #hero-reference {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 4rem 6rem;
+      overflow: hidden;
+      background: #1f1715;
+    }
+    .ref-hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .ref-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ref-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(78, 28, 41, .32) 0%,
+        rgba(78, 28, 41, .22) 45%,
+        rgba(78, 28, 41, .42) 100%
+      );
+    }
+    .ref-hero-shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(56px);
+    }
+    .ref-hero-shape.one {
+      top: -5rem;
+      left: -5rem;
+      width: 24rem;
+      height: 24rem;
+      background: linear-gradient(135deg, rgba(253, 164, 175, .4), rgba(253, 164, 175, .15));
+      animation: floatSoft 8s ease-in-out infinite;
+    }
+    .ref-hero-shape.two {
+      top: 30%;
+      right: -8rem;
+      width: 32rem;
+      height: 32rem;
+      background: linear-gradient(135deg, rgba(252, 211, 77, .28), rgba(253, 164, 175, .16));
+      animation: floatSoft 10s ease-in-out infinite reverse;
+    }
+    .ref-hero-shape.three {
+      bottom: -8rem;
+      left: 22%;
+      width: 20rem;
+      height: 20rem;
+      background: linear-gradient(135deg, rgba(255, 228, 230, .35), rgba(253, 164, 175, .2));
+      animation: floatSoft 9s ease-in-out infinite;
+    }
+    .ref-hero-dot {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 2;
+      animation: pulseSoft 3s ease-in-out infinite;
+    }
+    .dot-one {
+      top: 5rem;
+      left: 2.5rem;
+      width: .75rem;
+      height: .75rem;
+      background: rgba(253, 164, 175, .95);
+    }
+    .dot-two {
+      top: 10rem;
+      right: 5rem;
+      width: .55rem;
+      height: .55rem;
+      background: rgba(252, 211, 77, .95);
+      animation-delay: 1s;
+    }
+    .dot-three {
+      bottom: 10rem;
+      left: 5rem;
+      width: .95rem;
+      height: .95rem;
+      background: rgba(255, 228, 230, .95);
+      animation-delay: 2s;
+    }
+    .ref-hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 980px;
+      margin: 0 auto;
+      animation: fadeUp .9s .15s both;
+    }
+    .ref-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .55rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(253, 164, 175, .6);
+      margin-bottom: 2rem;
+      color: #9f1239;
+      font-size: .86rem;
+      font-weight: 500;
+    }
+    .ref-hero-sparkle {
+      color: #f43f5e;
+      font-size: .9rem;
+      line-height: 1;
+    }
+    .ref-hero-title {
+      color: #fff;
+      margin-bottom: 1.6rem;
+      text-shadow: 0 12px 36px rgba(0, 0, 0, .2);
+    }
+    .ref-hero-title-main {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6.5vw, 6rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1;
+    }
+    .ref-hero-title-sub {
+      display: block;
+      margin-top: 1rem;
+      font-size: clamp(1.6rem, 3.6vw, 3.15rem);
+      line-height: 1.15;
+      font-weight: 400;
+      color: rgba(255, 255, 255, .92);
+    }
+    .ref-hero-sub {
+      max-width: 740px;
+      margin: 0 auto 2.4rem;
+      color: rgba(255, 255, 255, .84);
+      font-size: 1.06rem;
+      line-height: 1.75;
+      text-shadow: 0 8px 26px rgba(0, 0, 0, .2);
+    }
+    .ref-hero-btns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.4rem;
+    }
+    .ref-btn-primary,
+    .ref-btn-outline {
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 500;
+      border-radius: 999px;
+      padding: .95rem 2.2rem;
+      transition: transform .22s, box-shadow .25s, background .25s, color .25s;
+    }
+    .ref-btn-primary {
+      background: #fff;
+      color: #be123c;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, .2);
+    }
+    .ref-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 34px rgba(0, 0, 0, .24);
+      background: #fff5f7;
+    }
+    .ref-btn-outline {
+      border: 1px solid rgba(255, 255, 255, .7);
+      color: #fff;
+      background: rgba(255, 255, 255, .06);
+    }
+    .ref-btn-outline:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, .2);
+      border-color: #fff;
+    }
+    .ref-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .ref-hero-stat {
+      text-align: center;
+    }
+    .ref-hero-stat strong {
+      display: block;
+      color: #fff;
+      font-weight: 300;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+      margin-bottom: .45rem;
+    }
+    .ref-hero-stat span {
+      color: rgba(255, 255, 255, .82);
+      font-size: .86rem;
+      letter-spacing: .04em;
+    }
+    .ref-hero-scroll {
+      position: absolute;
+      left: 50%;
+      bottom: 2rem;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 2rem;
+      text-decoration: none;
+      line-height: 1;
+      z-index: 3;
+      animation: pulseSoft 2.6s ease-in-out infinite;
+      text-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+    }
+    .ref-hero-scroll:hover {
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    #hero-reference .about-text {
+      position: relative;
+      z-index: 3;
+      max-width: 760px;
+      color: #fff;
+      align-items: flex-start;
+      background: rgba(20, 12, 10, 0.42);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 18px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 16px 36px rgba(0,0,0,.22);
+    }
+    #hero-reference .section-label {
+      color: #f6c38d;
+      font-size: .78rem;
+      font-weight: 500;
+      text-shadow: 0 1px 3px rgba(0,0,0,.45);
+    }
+    #hero-reference .section-label::before {
+      background: #f6c38d;
+    }
+    #hero-reference .section-title {
+      color: #fff;
+      margin-bottom: .7rem;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, .24);
+    }
+    #hero-reference .section-title em {
+      color: #ffd6cb;
+    }
+    #hero-reference .section-body {
+      color: rgba(255,255,255,.86);
+      max-width: 100%;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    }
+    #hero-reference .trust-item strong {
+      color: #fff;
+      text-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+    }
+    #hero-reference .trust-item span {
+      color: rgba(255,255,255,.78);
+      font-size: .78rem;
+      font-weight: 500;
+      text-shadow: 0 1px 3px rgba(0,0,0,.45);
+    }
+    #hero-reference .about-text .btn-primary {
+      background: #fff;
+      color: #be123c;
+      border-radius: 999px;
+      text-transform: none;
+      letter-spacing: .02em;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .24);
+    }
+    #hero-reference .about-text .btn-primary:hover {
+      background: #fff3f5;
+    }
+
     /* ───── SECTION COMMONS ───── */
     section { padding: 7rem 4rem; }
     .section-label {
@@ -199,31 +491,102 @@
 
     /* ───── ABOUT ───── */
     #about {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 5rem; align-items: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       padding: 7rem 4rem;
       background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    #about::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(127,52,73,.18) 0%,
+        rgba(127,52,73,.08) 38%,
+        rgba(127,52,73,.15) 100%
+      );
+      z-index: 0;
+      pointer-events: none;
+    }
+    #about::after {
+      content: '';
+      position: absolute;
+      top: -5rem;
+      left: -5rem;
+      width: 24rem;
+      height: 24rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(224,169,158,.3), rgba(208,118,132,.2));
+      filter: blur(56px);
+      z-index: 0;
+      pointer-events: none;
     }
     .about-images {
-      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto;
-      gap: .8rem;
       position: relative;
+      isolation: isolate;
+      z-index: 1;
+      width: min(100%, 560px);
+    }
+    .about-images::before {
+      content: '';
+      position: absolute;
+      top: 34%;
+      right: -7rem;
+      width: 31rem;
+      height: 31rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212,170,110,.2), rgba(224,169,158,.12));
+      filter: blur(58px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .about-images::after {
+      content: '';
+      position: absolute;
+      bottom: -8rem;
+      left: 20%;
+      width: 20rem;
+      height: 20rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(242,200,185,.28), rgba(224,169,158,.18));
+      filter: blur(48px);
+      z-index: 0;
+      pointer-events: none;
     }
     .about-img {
-      width: 100%; aspect-ratio: 3/4; object-fit: cover;
-      object-position: top;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      box-shadow: 0 24px 56px rgba(30,21,18,.16);
+      -webkit-mask-image: radial-gradient(
+        ellipse 92% 94% at center,
+        #000 70%,
+        rgba(0,0,0,.82) 82%,
+        rgba(0,0,0,.38) 92%,
+        rgba(0,0,0,0) 100%
+      );
+      mask-image: radial-gradient(
+        ellipse 92% 94% at center,
+        #000 70%,
+        rgba(0,0,0,.82) 82%,
+        rgba(0,0,0,.38) 92%,
+        rgba(0,0,0,0) 100%
+      );
     }
-    .about-img:first-child {
-      grid-column: 1; grid-row: 1 / 3;
-      aspect-ratio: 2/3;
-    }
-    .about-img:nth-child(2) { aspect-ratio: 4/3; }
-    .about-img:nth-child(3) { aspect-ratio: 4/3; }
     .about-badge {
       position: absolute; bottom: 1.5rem; left: -2rem;
       background: var(--dark); color: #fff;
       padding: 1.2rem 1.8rem;
       text-align: center;
+      z-index: 3;
     }
     .about-badge strong {
       display: block;
@@ -235,7 +598,13 @@
       font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
       color: rgba(255,255,255,.6);
     }
-    .about-text { display: flex; flex-direction: column; gap: 1.8rem; }
+    .about-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      position: relative;
+      z-index: 1;
+    }
     .about-text .section-body { max-width: 100%; }
     .trust-row { display: flex; gap: 2rem; margin-top: .5rem; flex-wrap: wrap; }
     .trust-item { display: flex; flex-direction: column; gap: .3rem; }
@@ -517,11 +886,46 @@
       text-decoration: none; letter-spacing: .08em;
     }
     .footer-logo span { color: var(--gold-lt); font-style: italic; }
+    footer span a {
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      transition: color .25s;
+    }
+    footer span a:hover { color: #fff; }
+    .footer-social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50%;
+      color: rgba(255,255,255,.75);
+      transition: color .25s, border-color .25s, background .25s;
+    }
+    .footer-social:hover {
+      color: #fff;
+      border-color: var(--gold-lt);
+      background: rgba(183, 148, 88, .18);
+    }
+    .footer-social svg {
+      width: 1rem;
+      height: 1rem;
+      fill: currentColor;
+    }
 
     /* ───── ANIMATIONS ───── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(24px); }
       to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: .55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.12); }
     }
 
     .reveal {
@@ -537,11 +941,96 @@
       .nav-tools { gap: .5rem; }
       .lang-btn { padding: .5rem .6rem; }
       .nav-cta { padding: .55rem 1rem; }
+      #hero-reference {
+        min-height: 760px;
+        padding: 6rem 1.5rem 4.5rem;
+      }
+      .ref-hero-badge {
+        margin-bottom: 1.4rem;
+        padding: .52rem .88rem;
+        font-size: .78rem;
+      }
+      .ref-hero-title-sub { margin-top: .75rem; }
+      .ref-hero-sub {
+        font-size: .95rem;
+        margin-bottom: 2rem;
+      }
+      .ref-hero-btns {
+        width: 100%;
+        gap: .7rem;
+        margin-bottom: 2.5rem;
+      }
+      .ref-btn-primary,
+      .ref-btn-outline {
+        width: 100%;
+        text-align: center;
+        padding: .84rem 1.1rem;
+      }
+      .ref-hero-stats {
+        gap: 1rem;
+      }
+      .ref-hero-stat strong { font-size: 2rem; }
+      .ref-hero-stat span { font-size: .75rem; }
+      .ref-hero-shape.one {
+        width: 14rem;
+        height: 14rem;
+        top: -3rem;
+        left: -3rem;
+      }
+      .ref-hero-shape.two {
+        width: 17rem;
+        height: 17rem;
+        right: -5rem;
+        top: 40%;
+      }
+      .ref-hero-shape.three {
+        width: 11rem;
+        height: 11rem;
+        bottom: -4rem;
+      }
+      .ref-hero-scroll {
+        bottom: 1.2rem;
+        font-size: 1.7rem;
+      }
+      #hero-reference .about-text {
+        max-width: 100%;
+        gap: 1.15rem;
+        padding: 1rem 1.05rem;
+      }
+      #hero-reference .trust-row {
+        gap: 1.2rem;
+      }
+      #hero-reference .trust-item strong {
+        font-size: 1.5rem;
+      }
+      #hero-reference .trust-item span {
+        font-size: .66rem;
+      }
       section { padding: 5rem 1.5rem; }
-      #about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      #about { padding: 5rem 1.5rem; }
+      #about::after {
+        width: 14rem;
+        height: 14rem;
+        top: -3rem;
+        left: -3rem;
+        filter: blur(42px);
+      }
+      .about-images::before {
+        width: 18rem;
+        height: 18rem;
+        right: -4rem;
+        top: 38%;
+        filter: blur(46px);
+      }
+      .about-images::after {
+        width: 12rem;
+        height: 12rem;
+        left: 22%;
+        bottom: -5rem;
+        filter: blur(36px);
+      }
       .about-badge { left: 0; bottom: -1rem; }
-      .about-images { grid-template-columns: 1fr 1fr; }
-      .about-img:first-child { grid-row: 1; aspect-ratio: 4/3; }
+      .about-img { aspect-ratio: 3/4; }
       #services { padding: 5rem 1.5rem; }
       .services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
       .services-note { text-align: left; max-width: 100%; }
@@ -563,6 +1052,8 @@
 </head>
 
 <body>
+
+  <a class="demo-close-fab" href="./" aria-label="Zurueck zur vorherigen Seite" style="position:fixed;top:calc(var(--header-height, 4.5rem) + 12px);right:1rem;z-index:120;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(38,48,47,.12);border-radius:999px;background:rgba(255,255,255,.72);color:inherit;box-shadow:0 10px 22px rgba(38,48,47,.08);font-size:1.8rem;line-height:1;font-weight:300;text-decoration:none;backdrop-filter:blur(10px);opacity:.78;transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease,opacity 180ms ease;" onmouseenter="this.style.opacity='.96';" onmouseleave="this.style.opacity='.78';" onclick="if (history.length > 1) { history.back(); return false; } if (document.referrer) { location.href = document.referrer; return false; } return true;">×</a>
 
 <!-- ─── NAV ─── -->
 <nav>
@@ -617,32 +1108,31 @@
   <div class="strip-item"><strong>5★</strong>Kundenbewertungen</div>
 </div>
 
-
-<!-- ─── ABOUT ─── -->
-<section id="about">
-  <div class="about-images reveal">
-    <img class="about-img" src="LesiabeiderArbeit.png" alt="Lesia bei der Arbeit" />
-    <img class="about-img" src="Beratung.png" alt="Beratung" />
-    <img class="about-img" src="studio.png" alt="Studio" />
-    <div class="about-badge">
-      <strong>9+</strong>
-      <span>Jahre<br/>Erfahrung</span>
-    </div>
+<!-- ─── HERO REFERENCE BLOCK ─── -->
+<section id="hero-reference">
+  <div class="ref-hero-bg">
+    <img src="hero-lesia-reference.png" alt="Beauty Studio Hero Hintergrund" />
+    <div class="ref-hero-overlay"></div>
   </div>
-
-  <div class="about-text reveal">
+  <span class="ref-hero-shape one" aria-hidden="true"></span>
+  <span class="ref-hero-shape two" aria-hidden="true"></span>
+  <span class="ref-hero-shape three" aria-hidden="true"></span>
+  <span class="ref-hero-dot dot-one" aria-hidden="true"></span>
+  <span class="ref-hero-dot dot-two" aria-hidden="true"></span>
+  <span class="ref-hero-dot dot-three" aria-hidden="true"></span>
+  <div class="about-text">
     <div>
       <div class="section-label">Über mich</div>
       <h2 class="section-title">Ich glaube an<br /><em>natürliche Schönheit,</em><br />die zu dir passt.</h2>
     </div>
     <p class="section-body">
-      Mein Name ist Lesia Afanasjewa. Seit über 9 Jahren arbeite ich mit Leidenschaft im Bereich 
-      Permanent Make-up und Lash-Styling. Mein Anspruch: ein Ergebnis, das dein Gesicht betont – 
+      Mein Name ist Lesia Afanasjewa. Seit über 9 Jahren arbeite ich mit Leidenschaft im Bereich
+      Permanent Make-up und Lash-Styling. Mein Anspruch: ein Ergebnis, das dein Gesicht betont –
       nicht verändert. Dezent, präzise und immer auf dich abgestimmt.
     </p>
     <p class="section-body">
-      Ich arbeite ausschließlich mit hochwertigen Materialien, lege größten Wert auf Hygiene und 
-      nehme mir die Zeit, dich vorab ausführlich zu beraten. Denn nur wenn ich deine Wünsche 
+      Ich arbeite ausschließlich mit hochwertigen Materialien, lege größten Wert auf Hygiene und
+      nehme mir die Zeit, dich vorab ausführlich zu beraten. Denn nur wenn ich deine Wünsche
       wirklich verstehe, kann ich das perfekte Ergebnis für dich erzielen.
     </p>
     <div class="trust-row">
@@ -692,7 +1182,7 @@
     </div>
 
     <div class="service-card featured reveal">
-      <img class="service-img" src="brows-3.jpg" alt="PMU Augenbrauen" />
+      <img class="service-img" src="brovi.jpeg" alt="PMU Augenbrauen" />
       <div class="service-name">PMU Augenbrauen</div>
       <p class="service-desc">
         Perfekt geformte Brauen, die dauerhaft definiert sind. Für ein ausgeruhtes, 
@@ -744,7 +1234,7 @@
     </div>
 
     <div class="service-card reveal">
-      <img class="service-img" src="lips-2.jpg" alt="Augenbrauen Styling" />
+      <img class="service-img" src="brows-3.jpg" alt="Augenbrauen Styling" />
       <div class="service-name">Augenbrauen Styling</div>
       <p class="service-desc">
         Formen, Färben, Waxing – für gepflegte, definierte Brauen ohne permanente Behandlung. 
@@ -773,28 +1263,20 @@
       <div class="portfolio-overlay"><span class="portfolio-label">PMU Lippen</span></div>
     </div>
     <div class="portfolio-item reveal">
-      <img src="eyes-1.jpg" alt="Wimpernverlängerung" />
-      <div class="portfolio-overlay"><span class="portfolio-label">Wimpernverlängerung</span></div>
+      <img src="studio.png" alt="Beauty Studio Innenansicht" />
+      <div class="portfolio-overlay"><span class="portfolio-label">Studio</span></div>
     </div>
     <div class="portfolio-item reveal">
-      <img src="brows-3.jpg" alt="PMU Augenbrauen" />
-      <div class="portfolio-overlay"><span class="portfolio-label">PMU Augenbrauen</span></div>
+      <img src="LesiabeiderArbeit.png" alt="Lesia bei der Arbeit" />
+      <div class="portfolio-overlay"><span class="portfolio-label">Bei der Arbeit</span></div>
     </div>
     <div class="portfolio-item reveal">
-      <img src="eyes-2.jpg" alt="Eyeliner" />
-      <div class="portfolio-overlay"><span class="portfolio-label">Permanent Eyeliner</span></div>
+      <img src="Beratung.png" alt="Beratung im Studio" />
+      <div class="portfolio-overlay"><span class="portfolio-label">Beratung</span></div>
     </div>
     <div class="portfolio-item reveal">
-      <img src="lips-2.jpg" alt="Lippen Styling" />
-      <div class="portfolio-overlay"><span class="portfolio-label">Lippen Pigmentierung</span></div>
-    </div>
-    <div class="portfolio-item reveal">
-      <img src="eyes-3.jpg" alt="Wimpernlifting" />
-      <div class="portfolio-overlay"><span class="portfolio-label">Wimpernlifting</span></div>
-    </div>
-    <div class="portfolio-item reveal">
-      <img src="lips-3.jpg" alt="Natürliche Lippen" />
-      <div class="portfolio-overlay"><span class="portfolio-label">Natürliche Lippen</span></div>
+      <img src="Screenshot%20from%202026-02-23%2016-50-16.png" alt="Portrait im Studio" />
+      <div class="portfolio-overlay"><span class="portfolio-label">Beauty Portrait</span></div>
     </div>
   </div>
 </section>
@@ -803,7 +1285,7 @@
 <!-- ─── WHY US ─── -->
 <section id="why">
   <div class="why-img-wrap reveal">
-    <img class="why-img" src="Screenshot%20from%202026-02-23%2016-50-16.png" alt="Lesia Afanasjewa" />
+    <img class="why-img" src="Beratung.png" alt="Lesia Afanasjewa" />
     <div class="why-float">
       <p>„Das Ergebnis wirkt so natürlich – ich bin begeistert!"</p>
       <cite>Zufriedene Kundin</cite>
@@ -914,7 +1396,7 @@
     </div>
     <div class="contact-item">
       <h4>Standort</h4>
-      <p>Braunfels &amp; Umgebung<br />Lahn-Dill-Kreis, Hessen<br />Auch erreichbar aus Wetzlar, Aßlar, Gießen, Weilburg</p>
+      <p>Ferbornstraße 1A, 35619 Braunfels</p>
     </div>
     <div class="contact-item">
       <h4>Erreichbarkeit</h4>
@@ -922,14 +1404,11 @@
     </div>
     <div class="contact-item">
       <h4>Direktkontakt</h4>
-      <p><a href="tel:+49XXXXXXXXXX">+49 (0) XXX XXX XXXX</a></p>
-    </div>
-    <div class="contact-item">
-      <h4>Social Media</h4>
-      <div class="contact-social">
-        <a class="social-link" href="#" target="_blank">↗ Instagram</a>
-        <a class="social-link" href="#" target="_blank">↗ WhatsApp</a>
-      </div>
+      <p>
+        <a href="tel:+4915174402744">+49 1517 4402744</a><br />
+        <a href="https://wa.me/4915174402744" target="_blank">WhatsApp</a><br />
+        <a href="mailto:lesiaafanasjew@gmail.com">lesiaafanasjew@gmail.com</a>
+      </p>
     </div>
   </div>
 
@@ -957,12 +1436,12 @@
       <label>Gewünschte Leistung</label>
       <select>
         <option value="">Bitte wählen …</option>
-        <option>Wimpernverlängerung – 100 €</option>
-        <option>PMU Augenbrauen – 200 €</option>
-        <option>PMU Lippen – 200 €</option>
-        <option>Wimpernlifting – 50 €</option>
-        <option>Augenbrauen Styling – 20 €</option>
-        <option>Permanent Eyeliner – ab 150 €</option>
+        <option>Wimpernverlängerung</option>
+        <option>PMU Augenbrauen</option>
+        <option>PMU Lippen</option>
+        <option>Wimpernlifting</option>
+        <option>Augenbrauen Styling</option>
+        <option>Permanent Eyeliner</option>
         <option>Ich bin noch unsicher / Beratungsgespräch</option>
       </select>
     </div>
@@ -981,8 +1460,13 @@
 <!-- ─── FOOTER ─── -->
 <footer>
   <a class="footer-logo" href="#">Lesia <span>Afanasjewa</span></a>
+  <a class="footer-social" href="https://www.instagram.com/lesia.psy5748" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 1.8A3.96 3.96 0 0 0 3.8 7.75v8.5a3.96 3.96 0 0 0 3.95 3.95h8.5a3.96 3.96 0 0 0 3.95-3.95v-8.5a3.96 3.96 0 0 0-3.95-3.95Zm8.88 1.37a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 6.9A5.1 5.1 0 1 1 6.9 12 5.1 5.1 0 0 1 12 6.9Zm0 1.8A3.3 3.3 0 1 0 15.3 12 3.3 3.3 0 0 0 12 8.7Z"/>
+    </svg>
+  </a>
   <span>© 2026 · Permanent Make-up &amp; Beauty · Braunfels</span>
-  <span>Impressum · Datenschutz</span>
+  <span><a href="impressum.html">Impressum</a> · <a href="datenschutzerklaerung.html">Datenschutzerklärung</a> · <a href="agb.html">AGB</a></span>
 </footer>
 
 
@@ -1011,11 +1495,11 @@
       navLinks: ["Über mich", "Leistungen", "Portfolio", "Ablauf", "Kontakt"],
       navCta: "Termin buchen",
       heroTag: "Braunfels · Wetzlar · Region Lahn-Dill",
-      heroTitle: "Natürlich schön –<br /><em>jeden Morgen,</em><br />ohne Aufwand.",
+      heroTitle: "Natürlich schön&nbsp;–<br /><em>jeden Morgen,</em><br />ohne Aufwand.",
       heroSub: "Permanent Make-up, Wimpernverlängerung & mehr – präzise, hygienisch und typgerecht. Für Frauen, die unkompliziert und authentisch gut aussehen möchten.",
       heroButtons: ["Termin vereinbaren", "Leistungen ansehen"],
       stripItems: ["Jahre Erfahrung", "Zufriedene Kundinnen", "Natürliche Ergebnisse", "Kundenbewertungen"],
-      aboutImageAlts: ["Lesia bei der Arbeit", "Beratung", "Studio"],
+      aboutImageAlts: ["Studio"],
       aboutBadge: "Jahre<br/>Erfahrung",
       aboutLabel: "Über mich",
       aboutTitle: "Ich glaube an<br /><em>natürliche Schönheit,</em><br />die zu dir passt.",
@@ -1063,8 +1547,8 @@
       bookLink: "Buchen →",
       portfolioLabel: "Portfolio",
       portfolioTitle: "Meine Arbeiten<br /><em>sprechen für sich</em>",
-      portfolioOverlays: ["PMU Lippen", "Wimpernverlängerung", "PMU Augenbrauen", "Permanent Eyeliner", "Lippen Pigmentierung", "Wimpernlifting", "Natürliche Lippen"],
-      portfolioAlts: ["PMU Lippen Vorher Nachher", "Wimpernverlängerung", "PMU Augenbrauen", "Eyeliner", "Lippen Styling", "Wimpernlifting", "Natürliche Lippen"],
+      portfolioOverlays: ["PMU Lippen", "Studio", "Bei der Arbeit", "Beratung", "Beauty Portrait"],
+      portfolioAlts: ["PMU Lippen Vorher Nachher", "Beauty Studio Innenansicht", "Lesia bei der Arbeit", "Beratung im Studio", "Portrait im Studio"],
       whyImageAlt: "Lesia Afanasjewa",
       whyQuote: "„Das Ergebnis wirkt so natürlich – ich bin begeistert!\"",
       whyCite: "Zufriedene Kundin",
@@ -1128,12 +1612,11 @@
       contactTitle: "Lass uns deinen<br /><em>Wunschtermin</em><br />finden",
       contactBlocks: {
         locationTitle: "Standort",
-        locationText: "Braunfels & Umgebung<br />Lahn-Dill-Kreis, Hessen<br />Auch erreichbar aus Wetzlar, Aßlar, Gießen, Weilburg",
+        locationText: "Ferbornstraße 1A, 35619 Braunfels",
         reachTitle: "Erreichbarkeit",
         reachText: "Mo–Fr: 9:00–19:00 Uhr<br />Sa: nach Vereinbarung",
         directTitle: "Direktkontakt",
-        socialTitle: "Social Media",
-        socialLinks: ["↗ Instagram", "↗ WhatsApp"]
+        directText: "<a href=\"tel:+4915174402744\">+49 1517 4402744</a><br /><a href=\"https://wa.me/4915174402744\" target=\"_blank\">WhatsApp</a><br /><a href=\"mailto:lesiaafanasjew@gmail.com\">lesiaafanasjew@gmail.com</a>"
       },
       form: {
         title: "Terminanfrage",
@@ -1142,12 +1625,12 @@
         placeholders: ["Dein Vorname", "Dein Nachname", "Wie kann ich dich erreichen?", "Hast du besondere Wünsche oder Fragen?"],
         options: [
           "Bitte wählen …",
-          "Wimpernverlängerung – 100 €",
-          "PMU Augenbrauen – 200 €",
-          "PMU Lippen – 200 €",
-          "Wimpernlifting – 50 €",
-          "Augenbrauen Styling – 20 €",
-          "Permanent Eyeliner – ab 150 €",
+          "Wimpernverlängerung",
+          "PMU Augenbrauen",
+          "PMU Lippen",
+          "Wimpernlifting",
+          "Augenbrauen Styling",
+          "Permanent Eyeliner",
           "Ich bin noch unsicher / Beratungsgespräch"
         ],
         submit: "Anfrage senden →",
@@ -1165,11 +1648,11 @@
       navLinks: ["Обо мне", "Услуги", "Портфолио", "Этапы", "Контакты"],
       navCta: "Записаться",
       heroTag: "Braunfels · Wetzlar · регион Lahn-Dill",
-      heroTitle: "Естественная красота —<br /><em>каждое утро,</em><br />без лишних усилий.",
+      heroTitle: "Естественная&nbsp;красота&nbsp;—<br /><em>каждое утро,</em><br />без лишних усилий.",
       heroSub: "Перманентный макияж, наращивание ресниц и другие услуги — точно, гигиенично и с учетом ваших особенностей. Для женщин, которые хотят выглядеть красиво и естественно каждый день.",
       heroButtons: ["Записаться", "Смотреть услуги"],
       stripItems: ["Лет опыта", "Довольных клиенток", "Естественный результат", "Отзывы клиентов"],
-      aboutImageAlts: ["Леся за работой", "Консультация", "Студия"],
+      aboutImageAlts: ["Студия"],
       aboutBadge: "Лет<br/>опыта",
       aboutLabel: "Обо мне",
       aboutTitle: "Я верю в<br /><em>естественную красоту,</em><br />которая подходит именно тебе.",
@@ -1217,8 +1700,8 @@
       bookLink: "Записаться →",
       portfolioLabel: "Портфолио",
       portfolioTitle: "Мои работы<br /><em>говорят сами за себя</em>",
-      portfolioOverlays: ["ПМ губ", "Наращивание ресниц", "ПМ бровей", "Перманентный eyeliner", "Пигментация губ", "Ламинирование ресниц", "Естественные губы"],
-      portfolioAlts: ["ПМ губ до и после", "Наращивание ресниц", "ПМ бровей", "Eyeliner", "Оформление губ", "Ламинирование ресниц", "Естественные губы"],
+      portfolioOverlays: ["ПМ губ", "Студия", "В работе", "Консультация", "Портрет"],
+      portfolioAlts: ["ПМ губ до и после", "Интерьер студии", "Леся в работе", "Консультация в студии", "Портрет в студии"],
       whyImageAlt: "Леся Афанасьева",
       whyQuote: "«Результат выглядит так естественно — я в восторге!»",
       whyCite: "Довольная клиентка",
@@ -1282,12 +1765,11 @@
       contactTitle: "Давай подберем твой<br /><em>идеальный слот</em><br />для записи",
       contactBlocks: {
         locationTitle: "Локация",
-        locationText: "Braunfels и окрестности<br />район Lahn-Dill, Hessen<br />Также удобно из Wetzlar, Aßlar, Gießen, Weilburg",
+        locationText: "Ferbornstraße 1A, 35619 Braunfels",
         reachTitle: "Часы работы",
         reachText: "Пн–Пт: 9:00–19:00<br />Сб: по договоренности",
         directTitle: "Прямой контакт",
-        socialTitle: "Соцсети",
-        socialLinks: ["↗ Instagram", "↗ WhatsApp"]
+        directText: "<a href=\"tel:+4915174402744\">+49 1517 4402744</a><br /><a href=\"https://wa.me/4915174402744\" target=\"_blank\">WhatsApp</a><br /><a href=\"mailto:lesiaafanasjew@gmail.com\">lesiaafanasjew@gmail.com</a>"
       },
       form: {
         title: "Заявка на запись",
@@ -1296,12 +1778,12 @@
         placeholders: ["Ваше имя", "Ваша фамилия", "Как с вами связаться?", "Есть особые пожелания или вопросы?"],
         options: [
           "Выберите услугу …",
-          "Наращивание ресниц — 100 €",
-          "ПМ бровей — 200 €",
-          "ПМ губ — 200 €",
-          "Ламинирование ресниц — 50 €",
-          "Оформление бровей — 20 €",
-          "Перманентный eyeliner — от 150 €",
+          "Наращивание ресниц",
+          "ПМ бровей",
+          "ПМ губ",
+          "Ламинирование ресниц",
+          "Оформление бровей",
+          "Перманентный eyeliner",
           "Пока не уверена / нужна консультация"
         ],
         submit: "Отправить заявку →",
@@ -1337,22 +1819,19 @@
     const heroButtons = $$('.hero-btns a');
     heroButtons[0].textContent = t.heroButtons[0];
     heroButtons[1].textContent = t.heroButtons[1];
-
     $$('.strip-item').forEach((item, i) => {
       const strongText = item.querySelector('strong') ? item.querySelector('strong').textContent : "";
       item.innerHTML = `<strong>${strongText}</strong>${t.stripItems[i]}`;
     });
 
-    const aboutImages = $$('#about .about-img');
-    aboutImages.forEach((img, i) => { img.alt = t.aboutImageAlts[i]; });
-    $('.about-badge span').innerHTML = t.aboutBadge;
-    $('#about .section-label').textContent = t.aboutLabel;
-    $('#about .section-title').innerHTML = t.aboutTitle;
-    const aboutParagraphs = $$('#about .section-body');
+    const movedAbout = $('#hero-reference .about-text');
+    movedAbout.querySelector('.section-label').textContent = t.aboutLabel;
+    movedAbout.querySelector('.section-title').innerHTML = t.aboutTitle;
+    const aboutParagraphs = $$('#hero-reference .about-text .section-body');
     aboutParagraphs[0].textContent = t.aboutParagraphs[0];
     aboutParagraphs[1].textContent = t.aboutParagraphs[1];
-    $$('#about .trust-item span').forEach((el, i) => { el.textContent = t.trustSpans[i]; });
-    $('#about .btn-primary').textContent = t.aboutCta;
+    $$('#hero-reference .about-text .trust-item span').forEach((el, i) => { el.textContent = t.trustSpans[i]; });
+    $('#hero-reference .about-text .btn-primary').textContent = t.aboutCta;
 
     $('#services .section-label').textContent = t.servicesLabel;
     $('#services .section-title').innerHTML = t.servicesTitle;
@@ -1401,8 +1880,7 @@
     contactItems[1].querySelector('h4').textContent = t.contactBlocks.reachTitle;
     contactItems[1].querySelector('p').innerHTML = t.contactBlocks.reachText;
     contactItems[2].querySelector('h4').textContent = t.contactBlocks.directTitle;
-    contactItems[3].querySelector('h4').textContent = t.contactBlocks.socialTitle;
-    $$('#contact .social-link').forEach((link, i) => { link.textContent = t.contactBlocks.socialLinks[i]; });
+    contactItems[2].querySelector('p').innerHTML = t.contactBlocks.directText;
 
     $('.contact-form h3').textContent = t.form.title;
     $('.contact-form h3 + p').textContent = t.form.subtitle;
@@ -1416,9 +1894,8 @@
     $('.form-submit').textContent = t.form.submit;
     $('.form-submit + p').textContent = t.form.note;
 
-    const footerItems = $$('footer span');
+    const footerItems = $$('footer > span');
     footerItems[0].textContent = t.footer[0];
-    footerItems[1].textContent = t.footer[1];
 
     $$('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === activeLang);

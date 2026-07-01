@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impressum · Lesya Afanasyeva</title>
+  <style>
+    :root { --bg:#f7f4f2; --card:#fff; --text:#2b2b2b; --soft:#5a5a5a; --accent:#b38a4f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: "Jost", sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 2.2rem 1.25rem 4rem; position: relative; }
+    .close-btn {
+      position: absolute;
+      top: .35rem;
+      right: 1.6rem;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      border: 1px solid #d9cec5;
+      background: rgba(247,244,242,.95);
+      color: var(--text);
+      font-size: 1.5rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      z-index: 8;
+      transition: transform .2s, background .2s;
+    }
+    .close-btn:hover { background: #fff; transform: translateY(-1px); }
+    @media (max-width: 720px) {
+      .wrap { padding-top: 1.8rem; }
+      .close-btn { right: 1.1rem; top: .25rem; }
+    }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(2rem,4vw,3.2rem); margin:.5rem 0 .5rem; }
+    .intro { color: var(--soft); margin-bottom: 1.6rem; }
+    .card { background:var(--card); border-radius: 1rem; padding:1.4rem; margin-bottom:1rem; }
+    h2 { font-size:1.1rem; margin:.1rem 0 .7rem; }
+    p { margin:.35rem 0; line-height:1.7; color:#444; }
+  </style>
+</head>
+<body>
+  <a class="close-btn" href="#" aria-label="Zurück" title="Schließen">&times;</a>
+  
+  <main class="wrap">
+    <h1>Impressum</h1>
+    <p class="intro">Angaben gemäß § 5 DDG und § 18 Absatz 2 MStV für dieses Online-Angebot.</p>
+
+    <section class="card">
+      <h2>Diensteanbieterin</h2>
+      <p>Lesya Afanasyeva</p>
+      <p>Psychologische Beratung und begleitende Gespräche im Online- und Präsenzkontext.</p>
+      <p>Ferbornstraße 1A, 35619 Braunfels</p>
+    </section>
+
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p>Telefon / WhatsApp: auf Anfrage</p>
+      <p>E-Mail: lesiaafanasjew@gmail.com</p>
+    </section>
+
+    <section class="card">
+      <h2>Inhaltlich verantwortlich</h2>
+      <p>Verantwortlich für journalistisch-redaktionelle Inhalte gemäß § 18 Absatz 2 MStV: Lesya Afanasyeva, Ferbornstraße 1A, 35619 Braunfels</p>
+    </section>
+
+    <section class="card">
+      <h2>Berufsbezogene Hinweise</h2>
+      <p>Die angebotenen Leistungen dienen der psychologischen Beratung und Begleitung. Sie ersetzen keine ärztliche, psychiatrische, psychotherapeutische oder heilkundliche Behandlung.</p>
+      <p>Sofern akute psychische Krisen, Selbst- oder Fremdgefährdung vorliegen, ist unverzüglich medizinische oder notfallmäßige Hilfe in Anspruch zu nehmen.</p>
+    </section>
+
+    <section class="card">
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Es besteht keine Verpflichtung und keine Bereitschaft zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle.</p>
+      <p>Die frühere EU-Plattform zur Online-Streitbeilegung wurde zum 20. Juli 2025 eingestellt.</p>
+    </section>
+
+    <section class="card">
+      <h2>Haftung für Inhalte und Links</h2>
+      <p>Die Inhalte dieser Website wurden mit großer Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der bereitgestellten Informationen wird jedoch keine Gewähr übernommen, soweit gesetzlich zulässig.</p>
+      <p>Diese Website enthält Verlinkungen zu externen Diensten, insbesondere zu WhatsApp. Für Inhalte und Datenverarbeitungen externer Anbieter sind ausschließlich deren Betreiber verantwortlich.</p>
+    </section>
+  </main>
+
+  <script>
+    document.querySelector('.close-btn').addEventListener('click', function(e){
+      e.preventDefault();
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+</body>
+</html>
